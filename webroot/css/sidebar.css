@@ -1,0 +1,175 @@
+/*
+ * Archivo: webroot/css/sidebar.css
+ * Estilos para el Layout de dos columnas (Sidebar y Contenido)
+ * MODO HOVER: Sidebar colapsado por defecto, se expande al pasar el mouse.
+ */
+
+/* Estilos generales para el layout de dos columnas */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --------------------------------------------------------
+ * SIDEBAR IZQUIERDO: ESTADO POR DEFECTO (COLAPSADO)
+ * --------------------------------------------------------
+ */
+.sidebar-left {
+    width: 140px; /* Ancho ajustado para que quepa el título mini */
+    background-color: #34495e; 
+    color: white;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    padding-top: 20px;
+    flex-shrink: 0;
+    position: relative;
+    transition: width 0.3s ease-in-out; 
+    overflow: hidden; 
+}
+
+/* Encabezado del Sidebar (Título visible) */
+.sidebar-header {
+    position: relative;
+    /* Padding horizontal cero en modo mini */
+    padding: 0 0 20px 0; 
+    border-bottom: 1px solid #4a6582;
+    margin-bottom: 20px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; 
+}
+
+.app-title {
+    color: white;
+    font-size: 0.9em; /* Fuente mini */
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 1; 
+    transition: opacity 0.3s;
+    text-overflow: clip; 
+    
+    /* Espacio del borde en modo mini */
+    margin-left: 5px; 
+    margin-right: 5px;
+}
+
+/* Navegación del Sidebar (Oculta en modo mini) */
+.sidebar-nav {
+    padding: 0 5px; 
+}
+
+.sidebar-nav h4 {
+    color: #85B3D7; 
+    font-size: 0.8em;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 0.3s;
+}
+
+.sidebar-nav a {
+    display: block;
+    color: #ecf0f1;
+    padding: 10px 0; 
+    margin: 5px 0;
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center; 
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.sidebar-nav a i {
+    margin-right: 0; 
+    width: auto;
+}
+
+.sidebar-nav a span {
+    opacity: 0;
+    pointer-events: none; 
+    transition: opacity 0.3s;
+}
+
+.sidebar-nav a:hover {
+    background-color: #4a6582;
+    color: white;
+}
+
+/* --------------------------------------------------------
+ * ESTADO EXPANDIDO (Al pasar el mouse: :hover)
+ * --------------------------------------------------------
+ */
+.sidebar-left:hover {
+    width: 250px; /* Ancho EXPANDIDO */
+}
+
+/* Al expandirse, mostramos el texto */
+.sidebar-left:hover .sidebar-nav h4,
+.sidebar-left:hover .sidebar-nav a span {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sidebar-left:hover .app-title {
+    opacity: 1;
+    font-size: 1.5em; /* Restauramos la fuente original */
+    margin-left: 0;
+    margin-right: 0;
+    /* LA CORRECCIÓN CLAVE: Permitimos que el texto se ajuste al ancho completo */
+    white-space: normal;
+    overflow: visible;
+}
+
+.sidebar-left:hover .sidebar-header {
+    /* Restauramos el padding del header al expandirse */
+    padding: 0 20px 20px 20px; 
+}
+
+.sidebar-left:hover .sidebar-nav {
+    padding: 0 20px; /* Restauramos el padding de navegación */
+}
+
+.sidebar-left:hover .sidebar-nav a {
+    padding: 10px 10px;
+    text-align: left;
+}
+
+.sidebar-left:hover .sidebar-nav a i {
+    margin-right: 10px;
+}
+
+/* --------------------------------------------------------
+ * CONTENIDO PRINCIPAL (Se mantiene)
+ * --------------------------------------------------------
+ */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fa;
+    transition: margin-left 0.3s;
+}
+
+.main-content header {
+    background-color: white;
+    padding: 15px 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.site-title {
+    font-size: 1.2em;
+    color: #34495e;
+    font-weight: 500;
+}
+
+.content-body {
+    padding: 20px 30px;
+    flex-grow: 1;
+}

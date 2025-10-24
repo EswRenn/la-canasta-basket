@@ -1,0 +1,62 @@
+/* Estilos para el Menú de Bloques */
+.menu-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las tarjetas salten de línea en pantallas pequeñas */
+    gap: 30px; /* Espacio entre tarjetas */
+    justify-content: center; /* Centra las tarjetas */
+    margin-top: 30px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+    width: 300px; /* Ancho fijo para las tarjetas */
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efecto de elevación al pasar el mouse */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    font-size: 40px;
+    color: #007bff; /* Color principal de CakePHP/botones */
+    margin-bottom: 15px;
+    display: block;
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.4em;
+    color: #333;
+}
+
+.card p {
+    color: #666;
+    font-size: 0.9em;
+    min-height: 40px; /* Asegura que todas las tarjetas tengan una altura mínima */
+}
+
+.card-links {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center; /* Centra los botones dentro de la tarjeta */
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Ajustes a botones (si no usas el CSS de CakePHP) */
+.card-links .button {
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+.card-links .success { background-color: #28a745; color: white; }
+.card-links .secondary { background-color: #6c757d; color: white; }
+.card-links .warning { background-color: #ffc107; color: #333; }
