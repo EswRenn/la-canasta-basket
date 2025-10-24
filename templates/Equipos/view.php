@@ -24,7 +24,21 @@
                 </tr>
                 <tr>
                     <th><?= __('Logo') ?></th>
-                    <td><?= h($equipo->logo) ?></td>
+                    <td>
+                        <?php if (!empty($equipo->logo)): ?>
+                            <?php 
+                                // Lógica robusta para el Logo del equipo
+                                $logoPath = str_replace(['webroot/img/', 'img/'], '', $equipo->logo);
+                                $displayLogoPath = (strpos($logoPath, 'logos/') === 0) ? $logoPath : 'logos/' . $logoPath;
+                            ?>
+                            <?= $this->Html->image($displayLogoPath, [
+                                'alt' => 'Logo de ' . $equipo->nombre,
+                                'style' => 'max-width: 80px; height: auto; border: 1px solid #ccc; padding: 5px; border-radius: 5px;'
+                            ]) ?>
+                        <?php else: ?>
+                            <?= __('No hay logo') ?>
+                        <?php endif; ?>
+                    </td>
                 </tr>
                 <tr>
                     <th><?= __('Id') ?></th>
@@ -62,7 +76,25 @@
                             <td><?= h($jugadore->nombre) ?></td>
                             <td><?= h($jugadore->apellido) ?></td>
                             <td><?= h($jugadore->fecha_nacimiento) ?></td>
-                            <td><?= h($jugadore->foto) ?></td>
+                            <td>
+                                <?php if (!empty($jugadore->foto)): ?>
+                                    <?php
+                                        // SOLUCIÓN CLAVE para la foto del jugador:
+                                        // 1. Quitamos cualquier prefijo de ruta que se haya guardado (ej. 'webroot/img/', 'img/').
+                                        $fotoPath = str_replace(['webroot/img/', 'img/'], '', $jugadore->foto);
+                                        
+                                        // 2. Si la ruta ya empieza con 'jugadores/', la usamos tal cual.
+                                        //    Si no, le anteponemos 'jugadores/'.
+                                        $displayFotoPath = (strpos($fotoPath, 'jugadores/') === 0) ? $fotoPath : 'jugadores/' . $fotoPath;
+                                    ?>
+                                    <?= $this->Html->image($displayFotoPath, [
+                                        'alt' => 'Foto de ' . $jugadore->nombre . ' ' . $jugadore->apellido,
+                                        'style' => 'max-width: 50px; height: auto; border-radius: 50%; object-fit: cover; border: 1px solid #eee;' // Estilo para una foto de perfil redonda
+                                    ]) ?>
+                                <?php else: ?>
+                                    <?= __('Sin Foto') ?>
+                                <?php endif; ?>
+                            </td>
                             <td><?= h($jugadore->creado) ?></td>
                             <td><?= h($jugadore->modificado) ?></td>
                             <td class="actions">
@@ -73,7 +105,7 @@
                                     ['controller' => 'Jugadores', 'action' => 'delete', $jugadore->id],
                                     [
                                         'method' => 'delete',
-                                        'confirm' => __('Are you sure you want to delete # {0}?', $jugadore->id),
+                                        'confirm' => __('Are you sure you want to delete # {0}?', $jugadore->nombre), // Mejor confirmación
                                     ]
                                 ) ?>
                             </td>
